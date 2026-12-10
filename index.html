@@ -2,9 +2,9 @@
 <html lang="en">
 
 <head>
-   <meta name="google-site-verification"
+  <meta name="google-site-verification"
     content="Zhl477J9YeQSXJe66RgllZGPrHpuLlafWBnDOKulVxY" />
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>FCC JHILMILA | Jhilmila Challenge League</title>
@@ -15,6 +15,240 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
+    /* ================================
+       LIVE SCOREBOARD DESIGN
+    ================================= */
+    .live-board-wrap {
+      width: 100%;
+      max-width: 760px;
+      margin: 20px auto 0;
+      padding: 0 10px;
+      box-sizing: border-box;
+      text-align: left;
+    }
+
+    .live-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .live-badge {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #ffffff;
+      border-radius: 50%;
+      animation: livePulse 1.2s infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.8); }
+    }
+
+    .sync-info {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .sb-hero {
+      background: linear-gradient(145deg, #162544 0%, #0e172a 100%);
+      border: 1px solid #263859;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .sb-inn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .sb-inn-box {
+      background: rgba(7, 13, 25, 0.7);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .sb-inn-box.active {
+      border-color: #38bdf8;
+      box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.12);
+    }
+
+    .sb-inn-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .sb-inn-score {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 5px;
+    }
+
+    .sb-inn-box.active .sb-inn-score {
+      color: #38bdf8;
+    }
+
+    .sb-equation {
+      margin-top: 12px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .sb-target {
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    .sb-eq-text {
+      color: #facc15;
+      font-weight: 800;
+    }
+
+    .sb-card {
+      background: #111c33;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .sb-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .sb-card-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #38bdf8;
+    }
+
+    .sb-bowler-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .sb-balls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sb-ball {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+
+    .sb-ball.four { background: #2563eb; border-color: #60a5fa; color: #fff; }
+    .sb-ball.six { background: #16a34a; border-color: #4ade80; color: #fff; }
+    .sb-ball.wicket { background: #dc2626; border-color: #f87171; color: #fff; }
+    .sb-ball.extra { background: #d97706; border-color: #fbbf24; color: #fff; }
+
+    .sb-table-wrap {
+      overflow-x: auto;
+    }
+
+    .sb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .sb-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      padding: 7px 6px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .sb-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.7);
+      color: #f1f5f9;
+    }
+
+    .sb-table th.num,
+    .sb-table td.num {
+      text-align: right;
+    }
+
+    .sb-striker {
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .sb-striker td:first-child {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .sb-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .sb-badge.notout { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .sb-badge.out { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+
     /* ================================
        MATCHES
     ================================= */
@@ -146,6 +380,15 @@
     ================================= */
 
     @media (max-width: 700px) {
+      .sb-inn-score {
+        font-size: 18px;
+      }
+
+      .sb-table th,
+      .sb-table td {
+        padding: 7px 4px;
+        font-size: 12px;
+      }
 
       .matches-grid {
         grid-template-columns: 1fr;
@@ -186,6 +429,7 @@
     <button class="menu-toggle" onclick="toggleMenu()">☰</button>
 
     <nav id="nav">
+      <a href="#live-score">Live Score</a>
       <a href="#home">Home</a>
       <a href="#league">League</a>
       <a href="#matches">Matches</a>
@@ -197,28 +441,114 @@
 
   </header>
 
-<main>
+  <main>
 
-<section id="live-score" class="section dark-section">
-  <div class="section-title">
-    <span class="eyebrow">LIVE MATCH</span>
-    <h2>Prabhash cup 2026</h2>
-    <p>LIVE SCORECARD</p>
-  </div>
+    <!-- ================================
+         LIVE SCOREBOARD (5 SEC AUTO-REFRESH)
+    ================================= -->
+    <section id="live-score" class="section dark-section">
+      <div class="section-title">
+        <span class="eyebrow">LIVE MATCH</span>
+        <h2>Prabhash cup 2026</h2>
+        <p>LIVE SCORECARD</p>
+      </div>
 
-  <!-- Live Scoreboard Iframe -->
-  <div style="width: 100%; max-width: 950px; margin: 20px auto; padding: 0 10px; box-sizing: border-box;">
-    <iframe 
-      src="https://script.google.com/macros/s/AKfycbzbN3X2VSdlLY2Cjvm1qbwhGNIH-ulbPnWEu0IbBNVhfRLf93zMMY0AoMZJvUZSXTV8/exec" 
-      width="100%" 
-      height="1050px" 
-      frameborder="0" 
-      scrolling="yes" 
-      style="border: none; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); width: 100%; min-height: 950px; display: block; background: #ffffff;">
-    </iframe>
-  </div>
-</section>
-   
+      <div class="live-board-wrap">
+        <!-- Status Bar -->
+        <div class="live-status-bar">
+          <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+          <span class="sync-info" id="sync-status">Connecting...</span>
+        </div>
+
+        <!-- Innings Summary -->
+        <div class="sb-hero">
+          <div class="sb-inn-grid">
+            <div class="sb-inn-box active" id="box-inn1">
+              <div class="sb-inn-label">1st Innings</div>
+              <div class="sb-inn-score" id="inn1-score">0/0 (0.0 ov)</div>
+            </div>
+            <div class="sb-inn-box" id="box-inn2">
+              <div class="sb-inn-label">2nd Innings</div>
+              <div class="sb-inn-score" id="inn2-score">0/0 (0.0 ov)</div>
+            </div>
+          </div>
+          <div class="sb-equation">
+            <span class="sb-target" id="target-text">Target: -</span>
+            <span class="sb-eq-text" id="equation-text">Match Ready</span>
+          </div>
+        </div>
+
+        <!-- Current Over & Bowler -->
+        <div class="sb-card">
+          <div class="sb-card-head">
+            <span class="sb-card-title">This Over</span>
+            <span class="sb-bowler-name">Bowler: <span id="current-bowler" style="color:#38bdf8;">-</span></span>
+          </div>
+          <div class="sb-balls" id="recent-balls"></div>
+        </div>
+
+        <!-- On Crease Batsmen -->
+        <div class="sb-card">
+          <div class="sb-card-head">
+            <span class="sb-card-title">On Crease</span>
+          </div>
+          <div class="sb-table-wrap">
+            <table class="sb-table">
+              <thead>
+                <tr>
+                  <th>Batter</th>
+                  <th class="num">R</th>
+                  <th class="num">B</th>
+                  <th class="num">4s</th>
+                  <th class="num">6s</th>
+                  <th class="num">SR</th>
+                </tr>
+              </thead>
+              <tbody id="active-batsmen"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Full Batting Scorecard -->
+        <div class="sb-card">
+          <div class="sb-card-head">
+            <span class="sb-card-title">Batting Scorecard</span>
+          </div>
+          <div class="sb-table-wrap">
+            <table class="sb-table">
+              <thead>
+                <tr>
+                  <th>Batter</th>
+                  <th>Status</th>
+                  <th class="num">R</th>
+                  <th class="num">B</th>
+                  <th class="num">4s</th>
+                  <th class="num">6s</th>
+                  <th class="num">SR</th>
+                </tr>
+              </thead>
+              <tbody id="batting-card"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bowling Scorecard -->
+        <div class="sb-card" id="bowling-section" style="display:none;">
+          <div class="sb-card-head">
+            <span class="sb-card-title">Bowling Scorecard</span>
+          </div>
+          <div class="sb-table-wrap">
+            <table class="sb-table">
+              <thead>
+                <tr id="bowling-head"></tr>
+              </thead>
+              <tbody id="bowling-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
 
     <!-- ================================
          HOME
@@ -371,7 +701,7 @@
           </span>
 
           <h3>
-           MAULIBHATA PREMIER LEAGUE
+            MAULIBHATA PREMIER LEAGUE
           </h3>
 
           <div class="teams">
@@ -602,61 +932,4 @@
         </p>
 
         <p>
-          Our home ground is
-          <strong>FCC JHILMILA PLAYGROUND</strong>.
-        </p>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- ================================
-       FOOTER
-  ================================= -->
-
-  <footer>
-
-    <p>
-      © 2026 FCC JHILMILA
-    </p>
-
-    <p>
-      Jhilmila Challenge League
-    </p>
-
-  </footer>
-
-
-  <!-- ================================
-       MOBILE MENU
-  ================================= -->
-
-  <script>
-
-    function toggleMenu() {
-
-      const nav = document.getElementById("nav");
-
-      nav.classList.toggle("show");
-
-    }
-
-
-    document.querySelectorAll("#nav a").forEach(function(link) {
-
-      link.addEventListener("click", function() {
-
-        document.getElementById("nav").classList.remove("show");
-
-      });
-
-    });
-
-  </script>
-
-</body>
-
-</html>
+          Our home ground
