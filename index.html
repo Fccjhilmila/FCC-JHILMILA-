@@ -189,16 +189,16 @@
 
     <!-- Mobile Dropdown Navigation -->
     <div id="mobile-nav" class="hidden md:hidden bg-[#0b1833] border-b border-white/10 px-4 pt-2 pb-5 space-y-1 shadow-2xl">
-      <a href="#live-score" class="flex items-center gap-2 px-4 py-3 rounded-xl text-base font-bold text-amber-400 bg-white/5">
+      <a href="#live-score" onclick="toggleMenu()" class="flex items-center gap-2 px-4 py-3 rounded-xl text-base font-bold text-amber-400 bg-white/5">
         <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span> LIVE SCORECARD
       </a>
-      <a href="#home" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Home</a>
-      <a href="#league" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">League</a>
-      <a href="#matches" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Upcoming Matches</a>
-      <a href="#players" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Our Squad (20)</a>
-      <a href="#gallery" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Gallery</a>
-      <a href="#sponsor" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Official Sponsor</a>
-      <a href="#about" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">About Us</a>
+      <a href="#home" onclick="toggleMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Home</a>
+      <a href="#league" onclick="toggleMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">League</a>
+      <a href="#matches" onclick="toggleMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Upcoming Matches</a>
+      <a href="#players" onclick="toggleMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Our Squad (20)</a>
+      <a href="#gallery" onclick="toggleMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Gallery</a>
+      <a href="#sponsor" onclick="toggleMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Official Sponsor</a>
+      <a href="#about" onclick="toggleMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">About Us</a>
     </div>
   </header>
 
@@ -294,7 +294,7 @@
             LIVE MATCH CENTER
           </div>
           <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-wide text-white">
-            RATIPALI TOURNAMENT 2026<span class="text-amber-400">2026</span>
+            RATIPALI TOURNAMENT <span class="text-amber-400">2026</span>
           </h2>
           <p class="text-slate-400 text-sm sm:text-base mt-1">Real-Time Ball-by-Ball Live Scorecard</p>
         </div>
@@ -309,7 +309,7 @@
                 <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> LIVE
               </span>
               <span class="font-display text-base sm:text-lg font-bold tracking-wide text-white uppercase">
-                Official Match Scorecard
+                Score Centre
               </span>
             </div>
 
@@ -325,7 +325,7 @@
               </button>
 
               <a 
-                href="https://script.google.com/macros/s/AKfycbxzIbWV0bGCuFoC_-KuuohdWG0rQs2UBHCFOIstyC57DGYi9UQr8lOkdPZo5AJqlTFt/exec" 
+                href="https://script.google.com/macros/s/AKfycbz57bhNCrnbjaDJYX8YI14LzJCaC9m17qrtJZpSDeBQPr7OB_11w6UvqyGCxZhGiIg/exec" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
@@ -338,12 +338,12 @@
           </div>
 
           <!-- Scoreboard Iframe Container -->
-          <div class="relative w-full bg-white">
+          <div class="relative w-full bg-[#0f172a]">
             <iframe 
               id="scoreboard-iframe"
-              src="https://script.google.com/macros/s/AKfycbxzIbWV0bGCuFoC_-KuuohdWG0rQs2UBHCFOIstyC57DGYi9UQr8lOkdPZo5AJqlTFt/exec" 
+              src="https://script.google.com/macros/s/AKfycbz57bhNCrnbjaDJYX8YI14LzJCaC9m17qrtJZpSDeBQPr7OB_11w6UvqyGCxZhGiIg/exec" 
               title="RATIPALI TOURNAMENT 2026 Live Scorecard"
-              class="w-full min-h-[920px] sm:min-h-[1020px] border-0 block"
+              class="w-full min-h-[680px] sm:min-h-[760px] border-0 block"
               loading="lazy">
             </iframe>
           </div>
@@ -400,520 +400,4 @@
                   <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white tracking-wide">
                     BHAISMUNDI
                   </h3>
-                  <span class="text-[11px] text-blue-300 font-semibold uppercase tracking-wider">Squad A</span>
-                </div>
-
-                <!-- VS Emblem -->
-                <div class="shrink-0 flex flex-col items-center">
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/30 border-2 border-white/30">
-                    <span class="font-display text-lg sm:text-xl font-black text-slate-950 italic">VS</span>
-                  </div>
-                </div>
-
-                <!-- Team B -->
-                <div class="flex-1 flex flex-col items-center">
-                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-800 border-2 border-emerald-300/40 flex items-center justify-center shadow-lg mb-3">
-                    <span class="font-display text-2xl sm:text-3xl font-bold text-white tracking-wider">SH</span>
-                  </div>
-                  <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white tracking-wide">
-                    SALIHA
-                  </h3>
-                  <span class="text-[11px] text-emerald-300 font-semibold uppercase tracking-wider">Squad B</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Poster Bottom Info Strip -->
-            <div class="bg-black/35 px-6 py-4 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
-              <div class="bg-white/5 rounded-xl p-2.5">
-                <span class="block text-[11px] text-slate-400 uppercase font-semibold">📅 Date</span>
-                <span class="text-xs sm:text-sm font-bold text-white mt-0.5 block">11 Dec 2026</span>
-              </div>
-              <div class="bg-white/5 rounded-xl p-2.5">
-                <span class="block text-[11px] text-slate-400 uppercase font-semibold">⏰ Time</span>
-                <span class="text-xs sm:text-sm font-bold text-amber-400 mt-0.5 block">10:00 AM</span>
-              </div>
-              <div class="bg-white/5 rounded-xl p-2.5">
-                <span class="block text-[11px] text-slate-400 uppercase font-semibold">📍 Venue</span>
-                <span class="text-xs sm:text-sm font-bold text-white mt-0.5 block truncate" title="RATIPALI PLAYGROUND">Ratipali</span>
-              </div>
-            </div>
-          </article>
-
-
-          <!-- MATCH POSTER 2 -->
-          <article class="poster-card rounded-3xl overflow-hidden flex flex-col justify-between relative">
-            <!-- Top Poster Ribbon -->
-            <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 px-6 py-3 flex items-center justify-between border-b border-white/15">
-              <span class="px-3 py-1 rounded-full bg-slate-950 text-amber-400 text-[11px] font-extrabold uppercase tracking-wider shadow">
-                🏆 Ratipali CUP 2026
-              </span>
-              <span class="font-display text-xs sm:text-sm font-bold tracking-wider uppercase text-white">
-                Ratipali Tournament 2026
-              </span>
-            </div>
-
-            <!-- Poster Main Face-Off Body -->
-            <div class="p-6 sm:p-8 text-center relative">
-              <!-- Subtle Background Watermark -->
-              <div class="font-display text-7xl sm:text-8xl font-bold text-white/[0.03] uppercase select-none pointer-events-none absolute inset-0 flex items-center justify-center">
-                MATCH 02
-              </div>
-
-              <div class="relative z-10 flex items-center justify-between gap-2 sm:gap-4 my-4">
-                <!-- Team A -->
-                <div class="flex-1 flex flex-col items-center">
-                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-900 border-2 border-purple-300/40 flex items-center justify-center shadow-lg mb-3">
-                    <span class="font-display text-2xl sm:text-3xl font-bold text-white tracking-wider">BP11</span>
-                  </div>
-                  <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white tracking-wide">
-                    Bhajipala
-                  </h3>
-                  <span class="text-[11px] text-purple-300 font-semibold uppercase tracking-wider">Team C</span>
-                </div>
-
-                <!-- VS Emblem -->
-                <div class="shrink-0 flex flex-col items-center">
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/30 border-2 border-white/30">
-                    <span class="font-display text-lg sm:text-xl font-black text-slate-950 italic">VS</span>
-                  </div>
-                </div>
-
-                <!-- Team B -->
-                <div class="flex-1 flex flex-col items-center">
-                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-rose-600 to-red-900 border-2 border-rose-300/40 flex items-center justify-center shadow-lg mb-3">
-                    <span class="font-display text-2xl sm:text-3xl font-bold text-white tracking-wider">BH</span>
-                  </div>
-                  <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white tracking-wide">
-                    Bhera
-                  </h3>
-                  <span class="text-[11px] text-rose-300 font-semibold uppercase tracking-wider">Team D</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Poster Bottom Info Strip -->
-            <div class="bg-black/35 px-6 py-4 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
-              <div class="bg-white/5 rounded-xl p-2.5">
-                <span class="block text-[11px] text-slate-400 uppercase font-semibold">📅 Date</span>
-                <span class="text-xs sm:text-sm font-bold text-white mt-0.5 block">11 Dec 2026</span>
-              </div>
-              <div class="bg-white/5 rounded-xl p-2.5">
-                <span class="block text-[11px] text-slate-400 uppercase font-semibold">⏰ Time</span>
-                <span class="text-xs sm:text-sm font-bold text-amber-400 mt-0.5 block">12:00 PM</span>
-              </div>
-              <div class="bg-white/5 rounded-xl p-2.5">
-                <span class="block text-[11px] text-slate-400 uppercase font-semibold">📍 Venue</span>
-                <span class="text-xs sm:text-sm font-bold text-white mt-0.5 block truncate" title="RATIPALI PLAYGROUND">Ratipali</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================================
-         LEAGUE SPOTLIGHT BANNER
-    ================================= -->
-    <section id="league" class="py-14 sm:py-20 bg-[#081226] border-b border-white/10">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#0d2557] via-[#113173] to-[#0b1f4a] border border-amber-400/30 p-8 sm:p-12 text-center shadow-2xl">
-          <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-4xl sm:text-5xl mb-5 shadow-inner">
-            🏆
-          </div>
-          <span class="text-xs font-extrabold tracking-[0.25em] uppercase text-amber-400 block mb-2">
-            OUR CRICKET LEAGUE
-          </span>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mb-4">
-            Jhilmila Challenge League
-          </h2>
-          <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto mb-6 leading-relaxed">
-            A premier local cricket league bringing together competitive teams, thrilling matches, and passionate cricket lovers from across the region.
-          </p>
-          <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg">
-            <span>🔥</span> 6 Teams Expected Coming Soon
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================================
-         FCC JHILMILA SQUAD ROSTER
-    ================================= -->
-    <section id="players" class="py-14 sm:py-20 jersey-pattern border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Section Title -->
-        <div class="text-center mb-8">
-          <span class="text-xs font-extrabold tracking-[0.25em] uppercase text-amber-400 block mb-2">
-            FCC JHILMILA OFFICIAL SQUAD
-          </span>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-wide text-white">
-            Our <span class="text-amber-400">Players</span>
-          </h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-2">20-Member Official Playing Roster</p>
-        </div>
-
-        <!-- Interactive Role Filter Tabs -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
-          <button onclick="filterSquad('all', this)" class="squad-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-blue-600 text-white shadow-md transition cursor-pointer">
-            All Squad (20)
-          </button>
-          <button onclick="filterSquad('leader', this)" class="squad-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-white/10 text-slate-200 hover:bg-white/15 transition cursor-pointer">
-            Captain &amp; VC
-          </button>
-          <button onclick="filterSquad('wk', this)" class="squad-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-white/10 text-slate-200 hover:bg-white/15 transition cursor-pointer">
-            Wicket Keepers
-          </button>
-        </div>
-
-        <!-- Players Jersey Grid -->
-        <div id="squad-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
-          <!-- Populated dynamically via JS for clean jersey styling & filtering -->
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ================================
-         PHOTO GALLERY WITH LIGHTBOX
-    ================================= -->
-    <section id="gallery" class="py-14 sm:py-20 bg-[#081226] border-b border-white/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Section Header -->
-        <div class="text-center mb-12">
-          <span class="text-xs font-extrabold tracking-[0.25em] uppercase text-amber-400 block mb-2">
-            MATCHDAY MEMORIES
-          </span>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-wide text-white">
-            Team <span class="text-blue-400">Gallery</span>
-          </h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-2">Click any photo to view in full screen</p>
-        </div>
-
-        <!-- Responsive Gallery Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-          <!-- Photo 1 -->
-          <div onclick="openLightbox('team-photo-1.jpg', 'FCC JHILMILA — Official Team Squad')" class="group relative rounded-2xl overflow-hidden border border-white/15 bg-[#0f2147] shadow-xl cursor-pointer aspect-[4/3]">
-            <img 
-              src="team-photo-1.jpg" 
-              alt="FCC JHILMILA Team Photo 1"
-              onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f2147/fbbf24?text=FCC+JHILMILA+TEAM+1';"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#060e1f] via-transparent to-transparent opacity-80 group-hover:opacity-90 transition"></div>
-            <div class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400 block">Team Moment</span>
-                <h3 class="font-display text-lg font-bold text-white uppercase">FCC Jhilmila Squad</h3>
-              </div>
-              <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-amber-400 group-hover:text-slate-950 transition">
-                🔍
-              </span>
-            </div>
-          </div>
-
-          <!-- Photo 2 -->
-          <div onclick="openLightbox('team-photo-2.jpg', 'FCC JHILMILA — Matchday Huddle')" class="group relative rounded-2xl overflow-hidden border border-white/15 bg-[#0f2147] shadow-xl cursor-pointer aspect-[4/3]">
-            <img 
-              src="team-photo-2.jpg" 
-              alt="FCC JHILMILA Team Photo 2"
-              onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f2147/38bdf8?text=FCC+JHILMILA+TEAM+2';"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#060e1f] via-transparent to-transparent opacity-80 group-hover:opacity-90 transition"></div>
-            <div class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400 block">Tournament Action</span>
-                <h3 class="font-display text-lg font-bold text-white uppercase">Matchday Huddle</h3>
-              </div>
-              <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-amber-400 group-hover:text-slate-950 transition">
-                🔍
-              </span>
-            </div>
-          </div>
-
-          <!-- Photo 3 -->
-          <div onclick="openLightbox('team-photo-3.jpg', 'FCC JHILMILA — Victory & Pride')" class="group relative rounded-2xl overflow-hidden border border-white/15 bg-[#0f2147] shadow-xl cursor-pointer aspect-[4/3] sm:col-span-2 lg:col-span-1">
-            <img 
-              src="team-photo-3.jpg" 
-              alt="FCC JHILMILA Team Photo 3"
-              onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f2147/fbbf24?text=FCC+JHILMILA+TEAM+3';"
-              class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#060e1f] via-transparent to-transparent opacity-80 group-hover:opacity-90 transition"></div>
-            <div class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400 block">Club Pride</span>
-                <h3 class="font-display text-lg font-bold text-white uppercase">Spirit of Cricket</h3>
-              </div>
-              <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-amber-400 group-hover:text-slate-950 transition">
-                🔍
-              </span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================================
-         SPONSOR & ABOUT SECTION
-    ================================= -->
-    <section class="py-14 sm:py-20 jersey-pattern">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-
-        <!-- OFFICIAL SPONSOR CARD -->
-        <div id="sponsor" class="poster-card rounded-3xl p-8 text-center flex flex-col items-center justify-center">
-          <span class="text-xs font-extrabold tracking-[0.25em] uppercase text-amber-400 block mb-2">
-            PROUD PARTNER
-          </span>
-          <h2 class="font-display text-3xl font-bold uppercase text-white mb-6">
-            Official Sponsor
-          </h2>
-
-          <div class="bg-white rounded-2xl p-5 shadow-xl mb-5 w-44 h-44 flex items-center justify-center">
-            <img 
-              src="rks-logo.jpg" 
-              alt="RKS COMPUTER Logo"
-              onerror="this.onerror=null; this.src='https://placehold.co/240x240/ffffff/0f172a?text=RKS+COMPUTER';"
-              class="max-w-full max-h-full object-contain rounded-lg">
-          </div>
-
-          <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-amber-400">
-            RKS COMPUTER
-          </h3>
-          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-sm">
-            Official Title &amp; Jersey Sponsor of <strong class="text-white">FCC JHILMILA</strong>
-          </p>
-        </div>
-
-        <!-- ABOUT FCC JHILMILA CARD -->
-        <div id="about" class="poster-card rounded-3xl p-8 text-center flex flex-col items-center justify-center">
-          <span class="text-xs font-extrabold tracking-[0.25em] uppercase text-blue-400 block mb-2">
-            OUR IDENTITY
-          </span>
-          <h2 class="font-display text-3xl font-bold uppercase text-white mb-6">
-            About FCC Jhilmila
-          </h2>
-
-          <img 
-            src="logo.jpg" 
-            alt="FCC JHILMILA Emblem"
-            onerror="this.onerror=null; this.src='https://placehold.co/160x160/0d6efd/ffffff?text=FCC';"
-            class="w-24 h-24 rounded-full object-cover border-2 border-amber-400 shadow-lg mb-5 bg-slate-900">
-
-          <p class="text-slate-200 text-base leading-relaxed mb-4 max-w-md">
-            <strong class="text-white">FCC JHILMILA</strong> is a dedicated local cricket team committed to promoting competitive cricket, unity, teamwork, and true sportsmanship.
-          </p>
-
-          <div class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-slate-300">
-            📍 Home Ground: <strong class="text-amber-400">FCC JHILMILA PLAYGROUND</strong>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-
-  <!-- ================================
-       FOOTER
-  ================================= -->
-  <footer class="bg-[#040914] border-t border-white/10 py-10 text-center">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="flex items-center justify-center gap-2.5 mb-3">
-        <img 
-          src="logo.jpg" 
-          alt="FCC JHILMILA" 
-          onerror="this.onerror=null; this.src='https://placehold.co/60x60/0d6efd/ffffff?text=FCC';"
-          class="w-8 h-8 rounded-full border border-amber-400 object-cover">
-        <span class="font-display text-xl font-bold tracking-wider text-white uppercase">
-          FCC <span class="text-amber-400">JHILMILA</span>
-        </span>
-      </div>
-      <p class="text-slate-400 text-sm">
-        &copy; 2026 FCC JHILMILA &bull; Jhilmila Challenge League
-      </p>
-      <p class="text-slate-500 text-xs mt-1">
-        Official Cricket Team &amp; Tournament Portal
-      </p>
-    </div>
-  </footer>
-
-
-  <!-- ================================
-       GALLERY LIGHTBOX MODAL
-  ================================= -->
-  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full bg-[#0b1833] border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
-      <button onclick="closeLightbox()" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-red-600 text-white font-bold flex items-center justify-center transition cursor-pointer">
-        ✕
-      </button>
-      <img id="lightbox-img" src="" alt="Full View" class="w-full max-h-[75vh] object-contain bg-black">
-      <div class="p-4 text-center border-t border-white/10">
-        <p id="lightbox-caption" class="font-display text-lg font-bold text-amber-400 uppercase tracking-wide"></p>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ================================
-       INTERACTIVE JAVASCRIPT
-  ================================= -->
-  <script>
-    // 1. Mobile Menu Toggle Logic
-    function toggleMenu() {
-      const mobileNav = document.getElementById("mobile-nav");
-      const openIcon = document.getElementById("menu-icon-open");
-      const closeIcon = document.getElementById("menu-icon-close");
-
-      mobileNav.classList.toggle("hidden");
-      openIcon.classList.toggle("hidden");
-      closeIcon.classList.toggle("hidden");
-    }
-
-    // Close mobile menu when any link is clicked
-    document.querySelectorAll("#mobile-nav a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        document.getElementById("mobile-nav").classList.add("hidden");
-        document.getElementById("menu-icon-open").classList.remove("hidden");
-        document.getElementById("menu-icon-close").classList.add("hidden");
-      });
-    });
-
-    // 2. Live Scoreboard Iframe Refresh Function
-    function reloadScoreboard() {
-      const iframe = document.getElementById("scoreboard-iframe");
-      const icon = document.getElementById("refresh-icon");
-      icon.classList.add("animate-spin");
-      iframe.src = iframe.src;
-      setTimeout(() => {
-        icon.classList.remove("animate-spin");
-      }, 900);
-    }
-
-    // 3. Squad Roster Data & Jersey Card Renderer
-    const fccSquad = [
-      { name: "BASANTA (C)", role: "Captain", category: "leader", badge: "C", number: "01" },
-      { name: "JAGGU", role: "Squad Player", category: "player", badge: "", number: "02" },
-      { name: "GAURAV", role: "Squad Player", category: "player", badge: "", number: "03" },
-      { name: "CHOTA BASANT (Wk)", role: "Wicket Keeper", category: "wk", badge: "WK", number: "04" },
-      { name: "TIKU", role: "Squad Player", category: "player", badge: "", number: "05" },
-      { name: "ANIL (vc)", role: "Vice Captain", category: "leader", badge: "VC", number: "06" },
-      { name: "SANU", role: "Squad Player", category: "player", badge: "", number: "07" },
-      { name: "MANOJ", role: "Squad Player", category: "player", badge: "", number: "08" },
-      { name: "NAREN", role: "Squad Player", category: "player", badge: "", number: "09" },
-      { name: "DHIRAJ", role: "Squad Player", category: "player", badge: "", number: "10" },
-      { name: "SUMIT", role: "Squad Player", category: "player", badge: "", number: "11" },
-      { name: "UTTAM", role: "Squad Player", category: "player", badge: "", number: "12" },
-      { name: "KUNAL", role: "Squad Player", category: "player", badge: "", number: "13" },
-      { name: "DHONI (Wk)", role: "Wicket Keeper", category: "wk", badge: "WK", number: "14" },
-      { name: "DEEPAK", role: "Squad Player", category: "player", badge: "", number: "15" },
-      { name: "SOURAV", role: "Squad Player", category: "player", badge: "", number: "16" },
-      { name: "KUNDAN", role: "Squad Player", category: "player", badge: "", number: "17" },
-      { name: "SACHIN", role: "Squad Player", category: "player", badge: "", number: "18" },
-      { name: "TILAK", role: "Squad Player", category: "player", badge: "", number: "19" },
-      { name: "PRAKASH", role: "Squad Player", category: "player", badge: "", number: "20" }
-    ];
-
-    function renderSquad(filter = "all") {
-      const grid = document.getElementById("squad-grid");
-      grid.innerHTML = "";
-
-      const filtered = fccSquad.filter(player => {
-        if (filter === "all") return true;
-        return player.category === filter;
-      });
-
-      filtered.forEach(player => {
-        // Determine badge styling for Captain, VC, or WK
-        let badgeHtml = "";
-        let roleColor = "text-blue-300 bg-blue-500/10 border-blue-400/20";
-
-        if (player.badge === "C") {
-          badgeHtml = `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-black uppercase shadow">CAPTAIN</span>`;
-          roleColor = "text-amber-300 bg-amber-500/15 border-amber-400/30";
-        } else if (player.badge === "VC") {
-          badgeHtml = `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-blue-500 text-white text-[10px] font-black uppercase shadow">VICE CAPT</span>`;
-          roleColor = "text-sky-300 bg-sky-500/15 border-sky-400/30";
-        } else if (player.badge === "WK") {
-          badgeHtml = `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950 text-[10px] font-black uppercase shadow">WK</span>`;
-          roleColor = "text-emerald-300 bg-emerald-500/15 border-emerald-400/30";
-        }
-
-        // Player Initials
-        const initials = player.name
-          .replace(/\(.*?\)/g, "")
-          .trim()
-          .split(" ")
-          .map(n => n[0])
-          .join("")
-          .slice(0, 2);
-
-        const card = document.createElement("div");
-        card.className = "jersey-card rounded-2xl p-4 sm:p-5 text-center flex flex-col items-center justify-between";
-        card.innerHTML = `
-          ${badgeHtml}
-          <span class="self-start font-display text-xs font-bold text-white/25 tracking-widest">#${player.number}</span>
-          
-          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-blue-600 to-[#060e1f] border-2 border-amber-400/60 flex items-center justify-center my-2 shadow-inner">
-            <span class="font-display text-xl sm:text-2xl font-bold text-white tracking-wider">${initials}</span>
-          </div>
-
-          <div class="w-full mt-1">
-            <h3 class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-white leading-snug">
-              ${player.name}
-            </h3>
-            <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${roleColor}">
-              ${player.role}
-            </span>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function filterSquad(category, btnElement) {
-      document.querySelectorAll(".squad-tab").forEach(btn => {
-        btn.classList.remove("bg-blue-600", "text-white", "shadow-md");
-        btn.classList.add("bg-white/10", "text-slate-200");
-      });
-      btnElement.classList.remove("bg-white/10", "text-slate-200");
-      btnElement.classList.add("bg-blue-600", "text-white", "shadow-md");
-      renderSquad(category);
-    }
-
-    // 4. Lightbox Functions
-    function openLightbox(imgSrc, caption) {
-      const modal = document.getElementById("lightbox-modal");
-      const img = document.getElementById("lightbox-img");
-      const cap = document.getElementById("lightbox-caption");
-
-      img.src = imgSrc;
-      img.onerror = function () {
-        this.onerror = null;
-        this.src = "https://placehold.co/900x600/0b1833/fbbf24?text=FCC+JHILMILA+GALLERY";
-      };
-      cap.textContent = caption;
-      modal.classList.remove("hidden");
-    }
-
-    function closeLightbox() {
-      document.getElementById("lightbox-modal").classList.add("hidden");
-    }
-
-    // Initialize Squad on Page Load
-    document.addEventListener("DOMContentLoaded", function () {
-      renderSquad("all");
-    });
-  </script>
-
-</body>
-</html>
-```
+                  <span class="text-[11px] text-blue-300 font-semibold uppercase tracking-wider">Squad A</s
